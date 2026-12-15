@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexPrep UPSC — Civil Services Study Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc',
+              400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca',
+              800: '#3730a3', 900: '#312e81'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .sentence-span { transition: background-color 0.2s ease, color 0.2s ease; cursor: pointer; border-radius: 4px; padding: 1px 3px; }
+    .sentence-span:hover { background-color: rgba(99, 102, 241, 0.15); }
+    .sentence-active { background-color: #fde047 !important; color: #111827 !important; font-weight: 500; }
+    .dark .sentence-active { background-color: #eab308 !important; color: #0f172a !important; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    .nav-item.active { background: linear-gradient(90deg, #4f46e5, #6366f1); color: #ffffff; box-shadow: 0 4px 12px rgba(79,70,229,0.28); }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-violet-600 flex items-center justify-center text-white font-extrabold text-lg shadow">A</div>
+        <div>
+          <h1 class="font-extrabold text-base sm:text-lg leading-tight tracking-tight">ApexPrep <span class="text-brand-600 dark:text-brand-400">UPSC</span></h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Civil Services Study Hub • Prelims + Mains + AI Copilot</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="exportData()" title="Export Backup JSON" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5">
+        <span>⬇</span><span class="hidden sm:inline">Backup</span>
+      </button>
+      <label title="Import Backup JSON" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5 cursor-pointer">
+        <span>⬆</span><span class="hidden sm:inline">Restore</span>
+        <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importData(event)" />
+      </label>
+      <button onclick="toggleDarkMode()" id="darkModeBtn" title="Toggle Theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm">🌙</button>
+    </div>
+  </header>
+
+  <div class="flex flex-1 relative">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-20 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 flex flex-col gap-1.5 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 pt-20 lg:pt-4">
+      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-item active w-full text-left px-3.5 py-2.5 rounded-xl font-medium text-sm flex items-center gap-3 transition">
+        <span>📊</span><span>Dashboard & Timer</span>
+      </button>
+      <button onclick="switchTab('ai')" data-tab="ai" class="nav-item w-full text-left px-3.5 py-2.5 rounded-xl font-medium text-sm flex items-center justify-between transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <span class="flex items-center gap-3"><span>✨</span><span>Gemini AI Copilot</span></span>
+        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300">AI</span>
+      </button>
+      <button onclick="switchTab('mock')" data-tab="mock" class="nav-item w-full text-left px-3.5 py-2.5 rounded-xl font-medium text-sm flex items-center gap-3 transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <span>📝</span><span>Prelims Mock Test</span>
+      </button>
+      <button onclick="switchTab('mistakes')" data-tab="mistakes" class="nav-item w-full text-left px-3.5 py-2.5 rounded-xl font-medium text-sm flex items-center justify-between transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <span class="flex items-center gap-3"><span>🎯</span><span>Mistake Notebook</span></span>
+        <span id="mistakeBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-300">0</span>
+      </button>
+      <button onclick="switchTab('flashcards')" data-tab="flashcards" class="nav-item w-full text-left px-3.5 py-2.5 rounded-xl font-medium text-sm flex items-center justify-between transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <span class="flex items-center gap-3"><span>🃏</span><span>Flashcards (SM-2)</span></span>
+        <span id="dueCardsBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">0</span>
+      </button>
+      <button onclick="switchTab('reader')" data-tab="reader" class="nav-item w-full text-left px-3.5 py-2.5 rounded-xl font-medium text-sm flex items-center gap-3 transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <span>🎧</span><span>Read-Aloud Reader</span>
+      </button>
+      <button onclick="switchTab('syllabus')" data-tab="syllabus" class="nav-item w-full text-left px-3.5 py-2.5 rounded-xl font-medium text-sm flex items-center gap-3 transition text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <span>📚</span><span>UPSC Syllabus Tracker</span>
+      </button>
+
+      <div class="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+        <p class="font-semibold text-slate-700 dark:text-slate-300 mb-1">Auto-Save Active</p>
+        <p>All data stays private in your browser. Use <b>Backup</b> weekly to save a copy.</p>
+      </div>
+    </aside>
+
+    <!-- MOBILE BACKDROP -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/40 z-10 hidden lg:hidden" onclick="closeMobileMenu()"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto overflow-x-hidden">
+
+      <!-- ==================== 1. DASHBOARD & POMODORO ==================== -->
+      <section id="tab-dashboard" class="tab-section space-y-6">
+        <div class="bg-gradient-to-r from-brand-600 via-indigo-600 to-violet-600 rounded-2xl p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-wider font-semibold text-indigo-100">Target Examination</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-0.5">UPSC CSE Prelims Countdown</h2>
+            <div class="mt-2 flex items-center gap-2 text-xs text-indigo-100">
+              <span>Target Date:</span>
+              <input type="date" id="examDateInput" onchange="updateExamDate()" class="bg-white/15 border border-white/25 rounded-lg px-2 py-1 text-white text-xs focus:outline-none" />
+            </div>
+          </div>
+          <div class="bg-white/15 backdrop-blur rounded-2xl px-6 py-4 text-center min-w-[140px]">
+            <div id="daysLeftDisplay" class="text-4xl font-extrabold">--</div>
+            <div class="text-xs uppercase tracking-wider text-indigo-100 mt-1">Days Left</div>
+          </div>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Focus Logged</p>
+            <p id="kpiStudyTime" class="text-2xl font-extrabold mt-1 text-brand-600 dark:text-brand-400">0m</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Total Pomodoro time</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Mock Bank</p>
+            <p id="kpiQuestions" class="text-2xl font-extrabold mt-1 text-emerald-600 dark:text-emerald-400">0</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">UPSC Prelims MCQs</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Due Flashcards</p>
+            <p id="kpiDueCards" class="text-2xl font-extrabold mt-1 text-amber-600 dark:text-amber-400">0</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Ready for spaced recall</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Syllabus Revised</p>
+            <p id="kpiSyllabus" class="text-2xl font-extrabold mt-1 text-violet-600 dark:text-violet-400">0%</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Across R1–R3 cycles</p>
+          </div>
+        </div>
+
+        <!-- POMODORO & SUBJECT LOG -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center text-center">
+            <div class="w-full flex items-center justify-between mb-4">
+              <h3 class="font-bold text-base">Focus Pomodoro Timer</h3>
+              <select id="pomoSubject" class="text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5">
+                <option value="GS1 (History/Geo)">GS1 (History/Geo)</option>
+                <option value="GS2 (Polity/IR)">GS2 (Polity/IR)</option>
+                <option value="GS3 (Economy/Env/Sci)">GS3 (Economy/Env/Sci)</option>
+                <option value="GS4 (Ethics)">GS4 (Ethics)</option>
+                <option value="CSAT">CSAT</option>
+                <option value="Optional">Optional</option>
+                <option value="Current Affairs">Current Affairs</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 mb-5">
+              <button onclick="setPomodoroPreset(25, 5)" class="px-3 py-1 text-xs font-semibold rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/40">25 / 5</button>
+              <button onclick="setPomodoroPreset(50, 10)" class="px-3 py-1 text-xs font-semibold rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/40">50 / 10</button>
+              <button onclick="setPomodoroPreset(90, 15)" class="px-3 py-1 text-xs font-semibold rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/40">90 / 15</button>
+              <button onclick="setCustomPomodoro()" class="px-3 py-1 text-xs font-semibold rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/40">Custom</button>
+            </div>
+
+            <div id="pomoModeLabel" class="text-xs uppercase tracking-widest font-bold text-brand-600 dark:text-brand-400 mb-1">Focus Session</div>
+            <div id="pomoDisplay" class="text-6xl font-extrabold tracking-tight tabular-nums my-2">50:00</div>
+
+            <div class="flex items-center gap-3 mt-5">
+              <button id="pomoStartBtn" onclick="togglePomodoro()" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow">Start Focus</button>
+              <button onclick="resetPomodoro()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm">Reset</button>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-base">Subject-Wise Study Breakdown</h3>
+              <button onclick="logManualMinutes()" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">+ Log Minutes</button>
+            </div>
+            <div id="subjectLogsContainer" class="space-y-3 flex-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. GEMINI AI COPILOT ==================== -->
+      <section id="tab-ai" class="tab-section hidden space-y-6">
+        <!-- API KEY SETUP CARD -->
+        <div class="bg-gradient-to-r from-violet-50 to-indigo-50 dark:from-violet-950/40 dark:to-indigo-950/40 border border-violet-200 dark:border-violet-800/60 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-bold text-base flex items-center gap-2"><span>✨</span> Gemini AI Connection (Free API Key)</h2>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                Get your free key from <a href="https://aistudio.google.com/apikey" target="_blank" class="text-brand-600 dark:text-brand-400 underline font-semibold">Google AI Studio</a>. Stored only in your browser.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="password" id="geminiApiKeyInput" placeholder="Paste AIza... API Key" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 w-52 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <select id="geminiModelSelect" class="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+                <option value="gemini-2.5-flash">gemini-2.5-flash (Fast)</option>
+                <option value="gemini-2.5-pro">gemini-2.5-pro (Deep)</option>
+              </select>
+              <button onclick="saveApiKey()" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-brand-600 hover:bg-brand-700 text-white">Save Key</button>
+            </div>
+          </div>
+          <p id="apiKeyStatus" class="text-[11px] mt-2 font-medium text-slate-500 dark:text-slate-400"></p>
+        </div>
+
+        <!-- SUB-TABS -->
+        <div class="flex gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+          <button onclick="switchAiMode('topic')" id="aiModeBtn-topic" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white">🔍 Topic Deep-Dive & PYQ Analyzer</button>
+          <button onclick="switchAiMode('notes')" id="aiModeBtn-notes" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">📄 Notes / PDF / Transcript Analyzer</button>
+        </div>
+
+        <!-- AI TOPIC MODE -->
+        <div id="aiPanel-topic" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="grid sm:grid-cols-3 gap-3">
+            <input type="text" id="aiTopicInput" placeholder="e.g., Anti-Defection Law, Monetary Policy Committee, Ramsar Wetlands..." class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <select id="aiStageSelect" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+              <option value="Prelims + Mains">Prelims + Mains (Complete)</option>
+              <option value="Prelims Focused">Prelims Focused (Fact + Trap)</option>
+              <option value="Mains Focused">Mains Focused (15-Mark Answer)</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span class="text-slate-500 self-center">Quick try:</span>
+              <button onclick="fillTopic('Anti-Defection Law (10th Schedule)')" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/40">10th Schedule</button>
+              <button onclick="fillTopic('Repo Rate & RBI Monetary Policy Tools')" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/40">RBI Tools</button>
+              <button onclick="fillTopic('Biodiversity Hotspots & IUCN Red List')" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand-100 dark:hover:bg-brand-900/40">IUCN & Hotspots</button>
+            </div>
+            <button onclick="runAiTopicAnalysis()" id="aiTopicBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-violet-600 hover:opacity-95 text-white font-semibold text-sm shadow flex items-center gap-2">
+              <span>✨</span><span>Analyze Topic & Generate Kit</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- AI NOTES / PDF MODE -->
+        <div id="aiPanel-notes" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-sm font-semibold">Paste Notes, Editorial, PYQ Text, or YouTube Transcript:</label>
+            <label class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
+              📎 Upload .PDF / .TXT
+              <input type="file" accept=".pdf,.txt" class="hidden" onchange="loadFileIntoTextarea(event, 'aiNotesInput')" />
+            </label>
+          </div>
+          <textarea id="aiNotesInput" rows="6" placeholder="Paste your study text, newspaper editorial, or YouTube lecture transcript here..." class="w-full p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+          <div class="flex justify-end">
+            <button onclick="runAiNotesAnalysis()" id="aiNotesBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-violet-600 hover:opacity-95 text-white font-semibold text-sm shadow flex items-center gap-2">
+              <span>✨</span><span>Extract Exam Notes, MCQs & Flashcards</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- AI LOADING & RESULTS -->
+        <div id="aiLoading" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 text-center space-y-3">
+          <div class="w-10 h-10 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <p class="font-semibold text-sm">Gemini is analyzing UPSC PYQ trends, high-yield notes, MCQs & flashcards...</p>
+        </div>
+
+        <div id="aiResultContainer" class="hidden space-y-5"></div>
+      </section>
+
+      <!-- ==================== 3. PRELIMS MOCK TEST ==================== -->
+      <section id="tab-mock" class="tab-section hidden space-y-6">
+        <!-- MOCK SETUP -->
+        <div id="mockSetupView" class="space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div>
+                <h2 class="text-xl font-extrabold">UPSC Prelims Mock Simulator</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Official Marking: <b class="text-emerald-600">+2.0</b> Correct • <b class="text-rose-600">-0.66</b> Wrong (1/3rd negative)</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="openAddQuestionModal()" class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">+ Add MCQ</button>
+                <button onclick="openBulkImportModal()" class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">📥 Bulk JSON</button>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4 mb-5">
+              <div>
+                <label class="block text-xs font-semibold mb-1.5">Subject Filter</label>
+                <select id="mockSubjectFilter" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+                  <option value="ALL">All Subjects</option>
+                  <option value="Polity">Polity</option>
+                  <option value="Economy">Economy</option>
+                  <option value="History">History</option>
+                  <option value="Geography">Geography</option>
+                  <option value="Environment">Environment</option>
+                  <option value="Science & Tech">Science & Tech</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1.5">Duration (Minutes)</label>
+                <input type="number" id="mockDurationInput" value="15" min="1" max="180" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+              </div>
+              <div class="flex items-end">
+                <button onclick="startMockTest(false)" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow">Start Prelims Test →</button>
+              </div>
+            </div>
+            <p id="mockBankCountText" class="text-xs text-slate-500 dark:text-slate-400"></p>
+          </div>
+        </div>
+
+        <!-- ACTIVE MOCK VIEW -->
+        <div id="mockActiveView" class="hidden space-y-5">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span id="mockProgressLabel" class="font-bold text-sm">Question 1 / 12</span>
+              <span id="mockQSubjectTag" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">Polity</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="mockTimerDisplay" class="font-mono font-extrabold text-base px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400">15:00</span>
+              <button onclick="submitMockTest()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">Submit Test</button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-5">
+            <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+              <div id="mockQuestionText" class="text-sm sm:text-base font-medium leading-relaxed whitespace-pre-line mb-5"></div>
+              <div id="mockOptionsList" class="space-y-2.5 flex-1"></div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-5 mt-5 border-t border-slate-200 dark:border-slate-800">
+                <div class="flex gap-2">
+                  <button onclick="toggleReviewFlag()" id="markReviewBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-amber-400 text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40">⚑ Mark Review</button>
+                  <button onclick="clearCurrentAnswer()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Clear</button>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="navQuestion(-1)" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">← Prev</button>
+                  <button onclick="navQuestion(1)" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-brand-600 hover:bg-brand-700 text-white">Next →</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm h-fit">
+              <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Question Palette</h4>
+              <div id="mockPaletteGrid" class="grid grid-cols-5 gap-2 mb-4"></div>
+              <div class="text-[11px] space-y-1 text-slate-500 dark:text-slate-400">
+                <p><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 mr-1.5"></span>Answered</p>
+                <p><span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 mr-1.5"></span>Marked for Review</p>
+                <p><span class="inline-block w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700 mr-1.5"></span>Unanswered</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOCK RESULT VIEW -->
+        <div id="mockResultView" class="hidden space-y-5"></div>
+      </section>
+
+      <!-- ==================== 4. MISTAKE NOTEBOOK ==================== -->
+      <section id="tab-mistakes" class="tab-section hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold">Auto-Generated Mistake Notebook</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Wrong answers from mocks appear here automatically. Tag traps, add memory tricks, or re-test yourself.</p>
+          </div>
+          <button onclick="startMockTest(true)" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow whitespace-nowrap">🎯 Practice Mistakes Only</button>
+        </div>
+        <div id="mistakesList" class="space-y-4"></div>
+      </section>
+
+      <!-- ==================== 5. SPACED REPETITION FLASHCARDS ==================== -->
+      <section id="tab-flashcards" class="tab-section hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold">Spaced Repetition Flashcards</h2>
+            <p id="flashcardStatsText" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="fcSubjectFilter" onchange="renderFlashcardView()" class="px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              <option value="ALL">All Subjects</option>
+              <option value="Polity">Polity</option>
+              <option value="Economy">Economy</option>
+              <option value="History">History</option>
+              <option value="Environment">Environment</option>
+              <option value="Ethics">Ethics (GS4)</option>
+            </select>
+            <button onclick="openAddFlashcardModal()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-brand-600 hover:bg-brand-700 text-white">+ New Card</button>
+          </div>
+        </div>
+
+        <div id="flashcardStage" class="max-w-2xl mx-auto"></div>
+      </section>
+
+      <!-- ==================== 6. READ-ALOUD STUDY READER ==================== -->
+      <section id="tab-reader" class="tab-section hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-extrabold">Read-Aloud Study Reader (TTS + PDF)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Load PDFs or paste editorials/notes. Click any sentence to jump right there.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <label class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
+                📎 Load .PDF / .TXT
+                <input type="file" accept=".pdf,.txt" class="hidden" onchange="loadReaderFile(event)" />
+              </label>
+              <button onclick="sendReaderToAi()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-violet-600 hover:bg-violet-700 text-white">✨ Send to AI Analyzer</button>
+            </div>
+          </div>
+
+          <textarea id="readerInput" rows="4" placeholder="Paste The Hindu editorial, PIB summary, or Laxmikanth notes here and click Load Text..." class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"></textarea>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="prepareReaderText()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">Load Text</button>
+            <button onclick="playReader()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">▶ Play</button>
+            <button onclick="pauseReader()" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold">⏸ Pause</button>
+            <button onclick="stopReader()" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold">⏹ Stop</button>
+            <div class="flex items-center gap-2 ml-auto text-xs">
+              <span class="font-semibold">Speed: <span id="rateVal">1.25x</span></span>
+              <input type="range" id="readerRate" min="0.75" max="2.5" step="0.25" value="1.25" oninput="document.getElementById('rateVal').textContent=this.value+'x'; if(readerAudioEl) readerAudioEl.playbackRate=parseFloat(this.value);" class="w-24 accent-brand-600" />
+              <select id="voiceSelect" onchange="onVoiceChanged()" class="max-w-[230px] sm:max-w-[260px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-medium"></select><button onclick="testSelectedVoice()" title="Preview selected voice" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold">🔊 Test</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="readerOutput" class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm leading-8 text-base min-h-[180px] text-slate-700 dark:text-slate-200">
+          <p class="text-slate-400 text-sm italic">Loaded text will appear here with live sentence highlighting...</p>
+        </div>
+      </section>
+
+      <!-- ==================== 7. UPSC SYLLABUS TRACKER ==================== -->
+      <section id="tab-syllabus" class="tab-section hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-extrabold">UPSC CSE Syllabus & Revision Tracker</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Track Revision Cycles (R1, R2, R3) and click confidence badges to cycle Weak → Medium → Strong.</p>
+            </div>
+            <button onclick="addCustomSyllabusTopic()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-brand-600 hover:bg-brand-700 text-white">+ Add Topic</button>
+          </div>
+          <div id="syllabusFilterPills" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div id="syllabusList" class="space-y-3"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modalOverlay" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div id="modalBox" class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl"></div>
+
+<script>
+// ==================== DEFAULT UPSC DATA ====================
+const DEFAULT_QUESTIONS = [
+  {
+    id: 'q1', subject: 'Polity',
+    q: 'Consider the following statements regarding the Anti-Defection Law (Tenth Schedule):\n1. The law specifies a strict 90-day time period for the Presiding Officer to decide on a disqualification plea.\n2. Nominated members are disqualified if they join any political party after the expiry of six months from taking their seat.\n\nWhich of the statements given above is/are correct?',
+    options: ['1 only', '2 only', 'Both 1 and 2', 'Neither 1 nor 2'],
+    ans: 1,
+    exp: 'Statement 1 is incorrect: The Constitution does NOT specify a time period for the Presiding Officer (Speaker/Chairman) to decide on disqualification pleas. Statement 2 is correct: Nominated members have a 6-month window to join a political party.'
+  },
+  {
+    id: 'q2', subject: 'Polity',
+    q: 'With reference to Money Bills under Article 110 of the Constitution of India, consider the following statements:\n1. A Money Bill can be introduced in either House of Parliament with the prior recommendation of the President.\n2. The Rajya Sabha cannot amend or reject a Money Bill and must return it within 14 days.\n3. There is a provision for a joint sitting of both Houses in case of a deadlock over a Money Bill.\n\nHow many of the statements given above are correct?',
+    options: ['Only one', 'Only two', 'All three', 'None'],
+    ans: 0,
+    exp: 'Only Statement 2 is correct. A Money Bill can ONLY be introduced in the Lok Sabha (not either House), and there is NO provision for a joint sitting for a Money Bill.'
+  },
+  {
+    id: 'q3', subject: 'Economy',
+    q: 'Consider the following actions by the Reserve Bank of India (RBI):\n1. Increasing the Cash Reserve Ratio (CRR)\n2. Selling Government Securities in Open Market Operations (OMO)\n3. Reducing the Repo Rate\n\nWhich of the above actions are likely to help in controlling inflation (tightening liquidity)?',
+    options: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2 and 3'],
+    ans: 0,
+    exp: 'Increasing CRR and selling G-Secs in OMO absorb excess liquidity from the economy, helping control inflation. Reducing the Repo Rate injects liquidity and is an expansionary (dovish) measure.'
+  },
+  {
+    id: 'q4', subject: 'Economy',
+    q: 'With reference to the Balance of Payments (BoP) of India, which of the following constitute part of the Current Account?\n1. Balance of invisible trade\n2. Foreign Direct Investment (FDI)\n3. Remittances from Indians abroad\n4. External Commercial Borrowings (ECB)\n\nSelect the correct answer using the code given below:',
+    options: ['1 and 3 only', '2 and 4 only', '1, 2 and 3 only', '1, 3 and 4 only'],
+    ans: 0,
+    exp: 'Current Account includes trade in goods, invisibles (services, income, transfers/remittances). FDI and External Commercial Borrowings (ECB) are part of the Capital Account.'
+  },
+  {
+    id: 'q5', subject: 'History',
+    q: 'Consider the following statements regarding the Government of India Act, 1919 (Montagu-Chelmsford Reforms):\n1. It introduced dyarchy in the provinces by dividing provincial subjects into Transferred and Reserved.\n2. It introduced bicameralism at the Centre for the first time.\n3. It provided for the establishment of a Federal Court in India.\n\nWhich of the statements given above are correct?',
+    options: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2 and 3'],
+    ans: 0,
+    exp: 'Statements 1 and 2 are correct. Statement 3 is incorrect: The Federal Court was established under the Government of India Act, 1935 (set up in 1937).'
+  },
+  {
+    id: 'q6', subject: 'History',
+    q: 'With reference to Buddhist Councils, consider the following pairs:\n1. First Council : Rajagriha : Presided by Mahakassapa\n2. Second Council : Vaishali : Patronized by Ashoka\n3. Third Council : Pataliputra : Presided by Moggaliputta Tissa\n\nHow many of the above pairs are correctly matched?',
+    options: ['Only one', 'Only two', 'All three', 'None'],
+    ans: 1,
+    exp: 'Pairs 1 and 3 are correct. Pair 2 is incorrect: The Second Buddhist Council at Vaishali was patronized by Kalasoka (Shishunaga dynasty), whereas Ashoka patronized the Third Council at Pataliputra.'
+  },
+  {
+    id: 'q7', subject: 'Environment',
+    q: 'Consider the following statements regarding the Montreux Record:\n1. It is a register of wetland sites on the List of Wetlands of International Importance where changes in ecological character have occurred or are occurring.\n2. It is maintained as part of the Ramsar List.\n3. Chilika Lake is currently included in the Montreux Record.\n\nWhich of the statements given above are correct?',
+    options: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2 and 3'],
+    ans: 0,
+    exp: 'Statements 1 and 2 are correct. Statement 3 is incorrect: Chilika Lake was removed from the Montreux Record in 2002 after successful restoration. Currently, Keoladeo National Park and Loktak Lake are the two Indian sites on the Montreux Record.'
+  },
+  {
+    id: 'q8', subject: 'Environment',
+    q: 'Under the Wildlife (Protection) Act, 1972 (as amended in 2022), which of the following statements is/are correct?\n1. The Act reduced the total number of schedules from six to four.\n2. Schedule IV is dedicated to specimens listed in the Appendices under CITES.\n\nSelect the correct answer:',
+    options: ['1 only', '2 only', 'Both 1 and 2', 'Neither 1 nor 2'],
+    ans: 2,
+    exp: 'Both statements are correct. The 2022 Amendment rationalized schedules from 6 to 4: Schedule I (highest protection), Schedule II (lesser protection), Schedule III (protected plant species), and Schedule IV (CITES specimens).'
+  },
+  {
+    id: 'q9', subject: 'Geography',
+    q: 'Consider the following statements regarding Indian Ocean Dipole (IOD):\n1. A positive IOD occurs when the western Indian Ocean becomes warmer than the eastern Indian Ocean.\n2. A positive IOD generally suppresses the Indian Southwest Monsoon.\n\nWhich of the statements given above is/are correct?',
+    options: ['1 only', '2 only', 'Both 1 and 2', 'Neither 1 nor 2'],
+    ans: 0,
+    exp: 'Statement 1 is correct. Statement 2 is incorrect: A positive IOD is favorable for the Indian Southwest Monsoon and can even offset the negative impact of an El Niño.'
+  },
+  {
+    id: 'q10', subject: 'Geography',
+    q: 'Which of the following rivers are right-bank tributaries of the Ganga?\n1. Yamuna\n2. Son\n3. Gomti\n4. Ghaghara\n\nSelect the correct answer:',
+    options: ['1 and 2 only', '2 and 3 only', '1, 2 and 4 only', '3 and 4 only'],
+    ans: 0,
+    exp: 'Yamuna and Son are major right-bank tributaries of the Ganga. Gomti, Ghaghara, Gandak, and Kosi are left-bank tributaries.'
+  },
+  {
+    id: 'q11', subject: 'Science & Tech',
+    q: 'With reference to CRISPR-Cas9 technology, consider the following statements:\n1. It is a naturally occurring defense mechanism found in bacteria against viral infections.\n2. Cas9 acts as a molecular scissor that cuts DNA at a specific location guided by RNA.\n\nWhich of the statements given above is/are correct?',
+    options: ['1 only', '2 only', 'Both 1 and 2', 'Neither 1 nor 2'],
+    ans: 2,
+    exp: 'Both statements are correct. CRISPR-Cas9 originated as a bacterial adaptive immune system against bacteriophages, and uses guide RNA (gRNA) to direct the Cas9 endonuclease to a target DNA sequence.'
+  },
+  {
+    id: 'q12', subject: 'Science & Tech',
+    q: 'In the context of space technology, Lagrange Point 1 (L1) of the Sun-Earth system is significant because:\n1. A satellite placed here has an uninterrupted view of the Sun without any eclipses.\n2. The gravitational pull of the Sun and Earth balance the centripetal force required for a smaller object to move with them.\n\nWhich of the statements given above is/are correct?',
+    options: ['1 only', '2 only', 'Both 1 and 2', 'Neither 1 nor 2'],
+    ans: 2,
+    exp: 'Both statements are correct. ISRO’s Aditya-L1 mission is positioned in a halo orbit around the Sun-Earth L1 point (~1.5 million km from Earth) for continuous solar observation.'
+  }
+];
+
+const DEFAULT_FLASHCARDS = [
+  { id: 'fc1', subject: 'Polity', front: 'Article 32 vs Article 226 (Writ Jurisdiction)', back: 'Art. 32 (SC): Fundamental Right itself; only for FR enforcement; narrower territorial/subject scope.\nArt. 226 (HC): Constitutional right; for FRs AND "any other purpose" (legal rights); wider scope.', nextReview: 0, interval: 1 },
+  { id: 'fc2', subject: 'Polity', front: 'Mnemonic for 12 Schedules of the Constitution', back: 'TEARS OF OLD PM:\n1-Territories, 2-Emoluments, 3-Affirmations, 4-Rajya Sabha, 5-Scheduled Areas, 6-Other Tribal Areas (AMTM), 7-Federal Lists, 8-Official Languages, 9-Land Reforms, 10-Defection, 11-Panchayats, 12-Municipalities.', nextReview: 0, interval: 1 },
+  { id: 'fc3', subject: 'Polity', front: '42nd Amendment (1976) — Key Additions', back: 'Added "Socialist, Secular, Integrity" to Preamble; Fundamental Duties (Part IVA, Art 51A); DPSPs (39A, 43A, 48A); Tribunals (Part XIVA); shifted 5 subjects to Concurrent List (Education, Forests, Weights, Wildlife, Admin of Justice).', nextReview: 0, interval: 1 },
+  { id: 'fc4', subject: 'Economy', front: 'Repo Rate vs Reverse Repo vs SDF', back: 'Repo: RBI lends to banks (with collateral).\nReverse Repo: RBI absorbs liquidity (with collateral).\nStanding Deposit Facility (SDF): RBI absorbs liquidity WITHOUT collateral (floor of LAF corridor).', nextReview: 0, interval: 1 },
+  { id: 'fc5', subject: 'Economy', front: 'GDP Deflator vs CPI', back: 'GDP Deflator = (Nominal GDP / Real GDP) × 100. Covers ALL domestically produced goods & services (excludes imports).\nCPI covers a fixed basket of consumer goods & services (includes imports; used by RBI for inflation targeting 4% ± 2%).', nextReview: 0, interval: 1 },
+  { id: 'fc6', subject: 'History', front: 'Government of India Act 1935 — Key Features', back: 'All-India Federation (never materialized), Provincial Autonomy (ended provincial dyarchy), Dyarchy at Centre, Bicameralism in 6/11 provinces, Federal Court (1937), RBI establishment.', nextReview: 0, interval: 1 },
+  { id: 'fc7', subject: 'History', front: 'Morley-Minto Reforms (1909) vs Montagu-Chelmsford (1919)', back: '1909: Separate electorates for Muslims, Satyendra Prasad Sinha first Indian in Viceroy’s Exec Council.\n1919: Provincial Dyarchy, Central Bicameralism, Public Service Commission, separate electorates extended to Sikhs/Christians/Anglo-Indians.', nextReview: 0, interval: 1 },
+  { id: 'fc8', subject: 'Environment', front: 'Indian Sites on the Montreux Record', back: 'Only TWO currently: 1) Keoladeo National Park (Rajasthan) 2) Loktak Lake (Manipur).\n(Chilika Lake was removed in 2002 after successful restoration).', nextReview: 0, interval: 1 },
+  { id: 'fc9', subject: 'Environment', front: 'CITES Appendices I, II, III', back: 'Appendix I: Threatened with extinction; commercial trade prohibited.\nAppendix II: Not necessarily threatened now, trade regulated via permits.\nAppendix III: Protected in at least one country seeking international cooperation.', nextReview: 0, interval: 1 },
+  { id: 'fc10', subject: 'Environment', front: 'National Park vs Wildlife Sanctuary vs Biosphere Reserve', back: 'NP: Highest protection, no human grazing/rights allowed.\nWLS: Certain rights/grazing may be permitted by Chief Wildlife Warden.\nBR: UNESCO MAB framework with Core, Buffer, and Transition zones.', nextReview: 0, interval: 1 },
+  { id: 'fc11', subject: 'Ethics', front: 'Nolan Committee — 7 Principles of Public Life', back: 'Selflessness, Integrity, Objectivity, Accountability, Openness, Honesty, Leadership (Mnemonic: S-I-O-A-O-H-L).', nextReview: 0, interval: 1 },
+  { id: 'fc12', subject: 'Ethics', front: 'Emotional Intelligence (Daniel Goleman’s 5 Components)', back: '1. Self-Awareness\n2. Self-Regulation\n3. Motivation\n4. Empathy\n5. Social Skills (crucial for GS4 Case Studies).', nextReview: 0, interval: 1 }
+];
+
+const DEFAULT_SYLLABUS = [
+  { id: 's1', paper: 'Prelims GS-I', topic: 'Indian Polity & Constitution (Laxmikanth)', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's2', paper: 'Prelims GS-I', topic: 'Modern Indian History (1857–1947)', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's3', paper: 'Prelims GS-I', topic: 'Ancient, Medieval & Art & Culture', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's4', paper: 'Prelims GS-I', topic: 'Indian & World Geography (NCERT 11–12)', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's5', paper: 'Prelims GS-I', topic: 'Indian Economy (Macro, Banking, Budget)', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's6', paper: 'Prelims GS-I', topic: 'Environment, Ecology & Biodiversity', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's7', paper: 'Prelims GS-I', topic: 'Science & Tech + Current Affairs', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's8', paper: 'CSAT', topic: 'Reading Comprehension & Logical Reasoning', r1: false, r2: false, r3: false, conf: 'Medium', note: '' },
+  { id: 's9', paper: 'CSAT', topic: 'Basic Numeracy & Data Interpretation', r1: false, r2: false, r3: false, conf: 'Medium', note: '' },
+  { id: 's10', paper: 'Mains GS-I', topic: 'Indian Heritage, Culture & World History', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's11', paper: 'Mains GS-I', topic: 'Indian Society, Diversity & Urbanization', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's12', paper: 'Mains GS-II', topic: 'Governance, Social Justice & Welfare Schemes', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's13', paper: 'Mains GS-II', topic: 'International Relations & Global Groupings', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's14', paper: 'Mains GS-III', topic: 'Agriculture, Infrastructure & Inclusive Growth', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's15', paper: 'Mains GS-III', topic: 'Internal Security & Disaster Management', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's16', paper: 'Mains GS-IV', topic: 'Ethics Theory, Thinkers & Public Administration', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's17', paper: 'Mains GS-IV', topic: 'Ethical Case Studies Practice', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's18', paper: 'Essay & Optional', topic: 'Philosophical & Thematic Essay Frameworks', r1: false, r2: false, r3: false, conf: 'Weak', note: '' },
+  { id: 's19', paper: 'Essay & Optional', topic: 'Optional Paper I & Paper II Core Units', r1: false, r2: false, r3: false, conf: 'Weak', note: '' }
+];
+
+// ==================== STATE MANAGEMENT ====================
+const STORAGE_KEY = 'apexprep_upsc_v1';
+let state = {
+  darkMode: false,
+  examDate: '2027-05-23',
+  apiKey: '',
+  apiModel: 'gemini-2.5-flash',
+  studyLogs: {
+    'GS1 (History/Geo)': 0, 'GS2 (Polity/IR)': 0, 'GS3 (Economy/Env/Sci)': 0,
+    'GS4 (Ethics)': 0, 'CSAT': 0, 'Optional': 0, 'Current Affairs': 0
+  },
+  questions: DEFAULT_QUESTIONS,
+  mistakes: [],
+  flashcards: DEFAULT_FLASHCARDS,
+  syllabus: DEFAULT_SYLLABUS
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = { ...state, ...parsed };
+    }
+  } catch (e) { console.error('Failed to load state', e); }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updateBadgesAndKPIs();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+}
+
+// ==================== THEME & NAVIGATION ====================
+function applyTheme() {
+  const html = document.documentElement;
+  if (state.darkMode) {
+    html.classList.add('dark');
+    document.getElementById('darkModeBtn').textContent = '☀️';
+  } else {
+    html.classList.remove('dark');
+    document.getElementById('darkModeBtn').textContent = '🌙';
+  }
+}
+
+function toggleDarkMode() {
+  state.darkMode = !state.darkMode;
+  applyTheme();
+  saveState();
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+  document.getElementById('tab-' + tabId).classList.remove('hidden');
+  document.querySelectorAll('.nav-item').forEach(b => {
+    b.classList.remove('active');
+    if (b.dataset.tab === tabId) b.classList.add('active');
+  });
+  closeMobileMenu();
+  if (tabId === 'mistakes') renderMistakes();
+  if (tabId === 'flashcards') renderFlashcardView();
+  if (tabId === 'syllabus') renderSyllabus();
+  if (tabId === 'mock') updateMockBankCount();
+}
+
+document.getElementById('mobileMenuBtn').onclick = () => {
+  document.getElementById('sidebar').classList.toggle('-translate-x-full');
+  document.getElementById('sidebarBackdrop').classList.toggle('hidden');
+};
+function closeMobileMenu() {
+  document.getElementById('sidebar').classList.add('-translate-x-full');
+  document.getElementById('sidebarBackdrop').classList.add('hidden');
+}
+
+// ==================== BACKUP & RESTORE ====================
+function exportData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `apexprep_upsc_backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  showToast('Backup JSON downloaded!');
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      state = { ...state, ...parsed };
+      saveState();
+      initUI();
+      showToast('Backup restored successfully!');
+    } catch { showToast('Invalid JSON backup file.'); }
+  };
+  reader.readAsText(file);
+}
+
+// ==================== DASHBOARD & POMODORO ====================
+function updateExamDate() {
+  state.examDate = document.getElementById('examDateInput').value;
+  saveState();
+  renderCountdown();
+}
+
+function renderCountdown() {
+  document.getElementById('examDateInput').value = state.examDate;
+  const target = new Date(state.examDate + 'T00:00:00');
+  const diff = Math.ceil((target - new Date()) / (1000 * 60 * 60 * 24));
+  document.getElementById('daysLeftDisplay').textContent = diff > 0 ? diff : '0';
+}
+
+function updateBadgesAndKPIs() {
+  const totalMins = Object.values(state.studyLogs).reduce((a, b) => a + b, 0);
+  const hrs = Math.floor(totalMins / 60), mins = totalMins % 60;
+  document.getElementById('kpiStudyTime').textContent = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+  document.getElementById('kpiQuestions').textContent = state.questions.length;
+
+  const now = Date.now();
+  const due = state.flashcards.filter(c => (c.nextReview || 0) <= now).length;
+  document.getElementById('kpiDueCards').textContent = due;
+  document.getElementById('dueCardsBadge').textContent = due;
+  document.getElementById('mistakeBadge').textContent = state.mistakes.length;
+
+  const totalChecks = state.syllabus.length * 3;
+  const doneChecks = state.syllabus.reduce((sum, s) => sum + (s.r1?1:0) + (s.r2?1:0) + (s.r3?1:0), 0);
+  const pct = totalChecks ? Math.round((doneChecks / totalChecks) * 100) : 0;
+  document.getElementById('kpiSyllabus').textContent = pct + '%';
+  renderSubjectLogs();
+}
+
+function renderSubjectLogs() {
+  const container = document.getElementById('subjectLogsContainer');
+  const maxVal = Math.max(60, ...Object.values(state.studyLogs));
+  container.innerHTML = Object.entries(state.studyLogs).map(([subj, mins]) => {
+    const pct = Math.min(100, Math.round((mins / maxVal) * 100));
+    const h = Math.floor(mins / 60), m = mins % 60;
+    const label = h > 0 ? `${h}h ${m}m` : `${m}m`;
+    return `
+      <div>
+        <div class="flex justify-between text-xs font-medium mb-1">
+          <span>${subj}</span><span class="text-slate-500">${label}</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+          <div class="h-full bg-brand-500 rounded-full transition-all" style="width:${pct}%"></div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function logManualMinutes() {
+  const subj = document.getElementById('pomoSubject').value;
+  const mins = parseInt(prompt(`Add study minutes for ${subj}:`, '30'));
+  if (!isNaN(mins) && mins > 0) {
+    state.studyLogs[subj] = (state.studyLogs[subj] || 0) + mins;
+    saveState();
+    showToast(`Logged +${mins}m to ${subj}`);
+  }
+}
+
+let pomoFocusMin = 50, pomoBreakMin = 10, pomoSecLeft = 50 * 60, pomoRunning = false, pomoIsBreak = false, pomoInterval = null;
+
+function setPomodoroPreset(f, b) {
+  pomoFocusMin = f; pomoBreakMin = b; pomoIsBreak = false;
+  resetPomodoro();
+}
+function setCustomPomodoro() {
+  const f = parseInt(prompt('Focus minutes:', '45'));
+  const b = parseInt(prompt('Break minutes:', '10'));
+  if (f > 0 && b > 0) setPomodoroPreset(f, b);
+}
+function updatePomoDisplay() {
+  const m = String(Math.floor(pomoSecLeft / 60)).padStart(2, '0');
+  const s = String(pomoSecLeft % 60).padStart(2, '0');
+  document.getElementById('pomoDisplay').textContent = `${m}:${s}`;
+  document.getElementById('pomoModeLabel').textContent = pomoIsBreak ? 'Break Time' : 'Focus Session';
+}
+function playChime() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.8);
+  } catch {}
+}
+function togglePomodoro() {
+  const btn = document.getElementById('pomoStartBtn');
+  if (pomoRunning) {
+    clearInterval(pomoInterval); pomoRunning = false; btn.textContent = 'Resume Focus';
+  } else {
+    pomoRunning = true; btn.textContent = 'Pause';
+    pomoInterval = setInterval(() => {
+      pomoSecLeft--;
+      if (pomoSecLeft <= 0) {
+        clearInterval(pomoInterval); pomoRunning = false; playChime();
+        if (!pomoIsBreak) {
+          const subj = document.getElementById('pomoSubject').value;
+          state.studyLogs[subj] = (state.studyLogs[subj] || 0) + pomoFocusMin;
+          saveState();
+          showToast(`Session complete! +${pomoFocusMin}m logged to ${subj}`);
+          pomoIsBreak = true; pomoSecLeft = pomoBreakMin * 60;
+        } else {
+          pomoIsBreak = false; pomoSecLeft = pomoFocusMin * 60;
+          showToast('Break over! Ready for next focus block.');
+        }
+        btn.textContent = 'Start';
+      }
+      updatePomoDisplay();
+    }, 1000);
+  }
+}
+function resetPomodoro() {
+  clearInterval(pomoInterval); pomoRunning = false; pomoIsBreak = false;
+  pomoSecLeft = pomoFocusMin * 60;
+  document.getElementById('pomoStartBtn').textContent = 'Start Focus';
+  updatePomoDisplay();
+}
+
+// ==================== GEMINI AI COPILOT ====================
+function initApiKeyUI() {
+  document.getElementById('geminiApiKeyInput').value = state.apiKey || '';
+  document.getElementById('geminiModelSelect').value = state.apiModel || 'gemini-2.5-flash';
+  updateApiKeyStatus();
+}
+function saveApiKey() {
+  state.apiKey = document.getElementById('geminiApiKeyInput').value.trim();
+  state.apiModel = document.getElementById('geminiModelSelect').value;
+  saveState();
+  updateApiKeyStatus();
+  showToast('Gemini API settings saved!');
+}
+function updateApiKeyStatus() {
+  const el = document.getElementById('apiKeyStatus');
+  if (state.apiKey) {
+    el.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400">● Connected</span> — Ready to use with <b>${state.apiModel}</b>`;
+  } else {
+    el.innerHTML = `<span class="text-amber-600 dark:text-amber-400">● No API Key saved yet</span> — Paste your free Google AI Studio key above to enable AI features.`;
+  }
+}
+function switchAiMode(mode) {
+  document.getElementById('aiPanel-topic').classList.toggle('hidden', mode !== 'topic');
+  document.getElementById('aiPanel-notes').classList.toggle('hidden', mode !== 'notes');
+  document.getElementById('aiModeBtn-topic').className = mode === 'topic'
+    ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white'
+    : 'px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+  document.getElementById('aiModeBtn-notes').className = mode === 'notes'
+    ? 'px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white'
+    : 'px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+}
+function fillTopic(t) { document.getElementById('aiTopicInput').value = t; }
+
+async function callGeminiAPI(prompt, expectJson = true) {
+  if (!state.apiKey) {
+    showToast('Please paste and save your free Gemini API key first!');
+    throw new Error('No API key');
+  }
+  const model = state.apiModel || 'gemini-2.5-flash';
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+  const body = {
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: expectJson ? { responseMimeType: 'application/json', temperature: 0.4 } : { temperature: 0.5 }
+  };
+  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error?.message || `HTTP ${res.status}`);
+  }
+  const data = await res.json();
+  const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+  if (!expectJson) return text;
+  const cleaned = text.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+  return JSON.parse(cleaned);
+}
+
+let lastAiResult = null;
+
+async function runAiTopicAnalysis() {
+  const topic = document.getElementById('aiTopicInput').value.trim();
+  const stage = document.getElementById('aiStageSelect').value;
+  if (!topic) return showToast('Enter a UPSC topic first.');
+
+  document.getElementById('aiLoading').classList.remove('hidden');
+  document.getElementById('aiResultContainer').classList.add('hidden');
+
+  const prompt = `You are a top UPSC Civil Services (CSE) mentor. Analyze the topic: "${topic}" for "${stage}".
+Return STRICT JSON matching this exact schema:
+{
+  "title": "Topic Title",
+  "subject": "Polity | Economy | History | Geography | Environment | Science & Tech | Ethics",
+  "pyqTrend": "2-3 sentences on how UPSC has asked PYQs on this topic and common traps.",
+  "prelimsFacts": ["crisp fact 1", "crisp fact 2", "crisp fact 3", "crisp fact 4", "crisp fact 5"],
+  "mainsFramework": {
+    "question": "A realistic 15-mark UPSC Mains question on this topic",
+    "intro": "2-line crisp introduction with data/article",
+    "bodyPoints": ["Dimension 1 with example", "Dimension 2", "Dimension 3", "Challenges / Criticism"],
+    "wayForward": "Concrete committee/policy way forward"
+  },
+  "mnemonic": "A catchy memory trick or acronym to remember key facts",
+  "mcqs": [
+    {
+      "q": "Authentic UPSC multi-statement Prelims question (use \\n for numbered statements)",
+      "options": ["Option A", "Option B", "Option C", "Option D"],
+      "ans": 0,
+      "exp": "Clear explanation of why each statement is right or wrong."
+    }
+  ],
+  "flashcards": [
+    { "front": "Short question/term", "back": "Concise exam-ready answer" }
+  ],
+  "youtubeQueries": ["Best search query 1 for UPSC lecture", "Best search query 2", "Best search query 3"]
+}
+Generate exactly 5 high-quality MCQs and 5 flashcards.`;
+
+  try {
+    const result = await callGeminiAPI(prompt, true);
+    lastAiResult = result;
+    renderAiResult(result);
+  } catch (err) {
+    showToast('AI Error: ' + err.message);
+  } finally {
+    document.getElementById('aiLoading').classList.add('hidden');
+  }
+}
+
+async function runAiNotesAnalysis() {
+  const text = document.getElementById('aiNotesInput').value.trim();
+  if (!text) return showToast('Paste notes or upload a PDF/TXT file first.');
+
+  document.getElementById('aiLoading').classList.remove('hidden');
+  document.getElementById('aiResultContainer').classList.add('hidden');
+
+  const clipped = text.slice(0, 18000);
+  const prompt = `You are a UPSC CSE exam coach. Analyze the following study material/notes/transcript and extract maximum exam value.
+Material:
+"""${clipped}"""
+
+Return STRICT JSON with this exact schema:
+{
+  "title": "Concise Title of Material",
+  "subject": "Polity | Economy | History | Geography | Environment | Science & Tech | Ethics",
+  "pyqTrend": "How this material connects to UPSC Prelims & Mains PYQs.",
+  "prelimsFacts": ["high-yield bullet 1", "bullet 2", "bullet 3", "bullet 4", "bullet 5"],
+  "mainsFramework": {
+    "question": "A likely 15-mark Mains question based on this text",
+    "intro": "Crisp intro",
+    "bodyPoints": ["Point 1", "Point 2", "Point 3"],
+    "wayForward": "Balanced conclusion"
+  },
+  "mnemonic": "Memory hook for this material",
+  "mcqs": [
+    { "q": "UPSC style MCQ", "options": ["A", "B", "C", "D"], "ans": 0, "exp": "Explanation" }
+  ],
+  "flashcards": [
+    { "front": "Term/Concept", "back": "Concise recall answer" }
+  ],
+  "youtubeQueries": ["Related UPSC YouTube search 1", "Related search 2", "Related search 3"]
+}
+Generate exactly 5 MCQs and 5 flashcards.`;
+
+  try {
+    const result = await callGeminiAPI(prompt, true);
+    lastAiResult = result;
+    renderAiResult(result);
+  } catch (err) {
+    showToast('AI Error: ' + err.message);
+  } finally {
+    document.getElementById('aiLoading').classList.add('hidden');
+  }
+}
+
+function renderAiResult(r) {
+  const box = document.getElementById('aiResultContainer');
+  box.classList.remove('hidden');
+  const ytHtml = (r.youtubeQueries || []).map(q => `
+    <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q + ' UPSC')}" target="_blank"
+       class="px-3 py-2 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 text-xs font-semibold hover:underline flex items-center gap-1.5">
+       <span>▶</span><span>${escapeHtml(q)}</span>
+    </a>`).join('');
+
+  box.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">${escapeHtml(r.subject || 'UPSC')}</span>
+          <h3 class="text-xl font-extrabold mt-1">${escapeHtml(r.title || 'AI Study Kit')}</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="syncAiMcqs()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">+ Sync ${(r.mcqs||[]).length} MCQs to Mock Bank</button>
+          <button onclick="syncAiFlashcards()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold">+ Sync ${(r.flashcards||[]).length} Flashcards</button>
+          <button onclick="sendAiNotesToReader()" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold">🎧 Read Aloud</button>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50">
+        <h4 class="font-bold text-xs uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">PYQ Trend & UPSC Trap</h4>
+        <p class="text-sm leading-relaxed">${escapeHtml(r.pyqTrend || '')}</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+          <h4 class="font-bold text-sm mb-2">📌 High-Yield Prelims Facts</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">${(r.prelimsFacts || []).map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
+          ${r.mnemonic ? `<div class="mt-3 p-3 rounded-lg bg-violet-50 dark:bg-violet-950/40 text-xs"><b>🧠 Memory Hook:</b> ${escapeHtml(r.mnemonic)}</div>` : ''}
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 space-y-2 text-sm">
+          <h4 class="font-bold text-sm">✍️ Mains 15-Mark Answer Framework</h4>
+          <p class="font-semibold text-brand-700 dark:text-brand-300">Q: ${escapeHtml(r.mainsFramework?.question || '')}</p>
+          <p><b>Intro:</b> ${escapeHtml(r.mainsFramework?.intro || '')}</p>
+          <ul class="list-disc pl-5 space-y-1">${(r.mainsFramework?.bodyPoints || []).map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
+          <p><b>Way Forward:</b> ${escapeHtml(r.mainsFramework?.wayForward || '')}</p>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-sm mb-2">📺 Recommended YouTube Lectures</h4>
+        <div class="flex flex-wrap gap-2">${ytHtml}</div>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-sm mb-2">📝 Generated Prelims MCQs Preview (${(r.mcqs||[]).length})</h4>
+        <div class="space-y-3">
+          ${(r.mcqs || []).map((m, idx) => `
+            <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs space-y-1.5">
+              <p class="font-semibold whitespace-pre-line">Q${idx+1}. ${escapeHtml(m.q)}</p>
+              <p class="text-emerald-600 dark:text-emerald-400 font-semibold">Answer: ${escapeHtml(m.options?.[m.ans] || '')}</p>
+              <p class="text-slate-500 dark:text-slate-400">${escapeHtml(m.exp || '')}</p>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+function syncAiMcqs() {
+  if (!lastAiResult?.mcqs?.length) return;
+  const subj = lastAiResult.subject || 'Polity';
+  lastAiResult.mcqs.forEach(m => {
+    state.questions.unshift({
+      id: 'ai_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+      subject: subj, q: m.q, options: m.options, ans: Number(m.ans) || 0, exp: m.exp || ''
+    });
+  });
+  saveState();
+  showToast(`Added ${lastAiResult.mcqs.length} MCQs to Prelims Mock Bank!`);
+}
+
+function syncAiFlashcards() {
+  if (!lastAiResult?.flashcards?.length) return;
+  const subj = lastAiResult.subject || 'Polity';
+  lastAiResult.flashcards.forEach(c => {
+    state.flashcards.unshift({
+      id: 'aifc_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+      subject: subj, front: c.front, back: c.back, nextReview: 0, interval: 1
+    });
+  });
+  saveState();
+  showToast(`Added ${lastAiResult.flashcards.length} Flashcards to your deck!`);
+}
+
+function sendAiNotesToReader() {
+  if (!lastAiResult) return;
+  const text = `${lastAiResult.title}. PYQ Trend: ${lastAiResult.pyqTrend}. High Yield Facts: ${(lastAiResult.prelimsFacts||[]).join('. ')}. Mains Answer: ${lastAiResult.mainsFramework?.intro || ''}. ${(lastAiResult.mainsFramework?.bodyPoints||[]).join('. ')}. Way Forward: ${lastAiResult.mainsFramework?.wayForward || ''}.`;
+  document.getElementById('readerInput').value = text;
+  switchTab('reader');
+  prepareReaderText();
+  showToast('Notes loaded into Read-Aloud Reader!');
+}
+
+// ==================== MOCK TEST SIMULATOR ====================
+let mockSession = null, mockTimerInt = null;
+
+function updateMockBankCount() {
+  document.getElementById('mockBankCountText').textContent = `Total questions in bank: ${state.questions.length} MCQs`;
+}
+
+function startMockTest(mistakesOnly = false) {
+  let pool = [];
+  if (mistakesOnly) {
+    if (!state.mistakes.length) return showToast('Your Mistake Notebook is empty! Great job.');
+    pool = state.mistakes.map(m => ({ ...m }));
+    switchTab('mock');
+  } else {
+    const subj = document.getElementById('mockSubjectFilter').value;
+    pool = subj === 'ALL' ? [...state.questions] : state.questions.filter(q => q.subject === subj);
+    if (!pool.length) return showToast('No questions found for this subject.');
+  }
+
+  const mins = parseInt(document.getElementById('mockDurationInput').value) || 15;
+  mockSession = {
+    questions: pool,
+    answers: new Array(pool.length).fill(null),
+    review: new Array(pool.length).fill(false),
+    current: 0,
+    secLeft: mins * 60
+  };
+
+  document.getElementById('mockSetupView').classList.add('hidden');
+  document.getElementById('mockResultView').classList.add('hidden');
+  document.getElementById('mockActiveView').classList.remove('hidden');
+
+  clearInterval(mockTimerInt);
+  mockTimerInt = setInterval(() => {
+    mockSession.secLeft--;
+    const m = String(Math.floor(mockSession.secLeft / 60)).padStart(2, '0');
+    const s = String(mockSession.secLeft % 60).padStart(2, '0');
+    document.getElementById('mockTimerDisplay').textContent = `${m}:${s}`;
+    if (mockSession.secLeft <= 0) submitMockTest();
+  }, 1000);
+
+  renderMockQuestion();
+}
+
+function renderMockQuestion() {
+  const { questions, answers, review, current } = mockSession;
+  const q = questions[current];
+  document.getElementById('mockProgressLabel').textContent = `Question ${current + 1} / ${questions.length}`;
+  document.getElementById('mockQSubjectTag').textContent = q.subject || 'UPSC';
+  document.getElementById('mockQuestionText').textContent = q.q;
+
+  const optDiv = document.getElementById('mockOptionsList');
+  const labels = ['A', 'B', 'C', 'D'];
+  optDiv.innerHTML = q.options.map((opt, idx) => {
+    const sel = answers[current] === idx;
+    return `
+      <button onclick="selectMockOption(${idx})" class="w-full text-left p-3.5 rounded-xl border text-sm transition flex items-start gap-3 ${sel ? 'border-brand-600 bg-brand-50 dark:bg-brand-950/40 font-semibold' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'}">
+        <span class="w-6 h-6 rounded-full flex-shrink-0 flex items-center justify-center text-xs font-bold ${sel ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${labels[idx]}</span>
+        <span>${escapeHtml(opt)}</span>
+      </button>`;
+  }).join('');
+
+  document.getElementById('markReviewBtn').textContent = review[current] ? '★ Marked Review' : '⚑ Mark Review';
+
+  const pal = document.getElementById('mockPaletteGrid');
+  pal.innerHTML = questions.map((_, i) => {
+    let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+    if (review[i]) cls = 'bg-amber-400 text-slate-900 font-bold';
+    else if (answers[i] !== null) cls = 'bg-emerald-500 text-white font-bold';
+    if (i === current) cls += ' ring-2 ring-brand-600 ring-offset-1 dark:ring-offset-slate-900';
+    return `<button onclick="jumpMockQuestion(${i})" class="h-9 rounded-lg text-xs ${cls}">${i + 1}</button>`;
+  }).join('');
+}
+
+function selectMockOption(idx) { mockSession.answers[mockSession.current] = idx; renderMockQuestion(); }
+function clearCurrentAnswer() { mockSession.answers[mockSession.current] = null; renderMockQuestion(); }
+function toggleReviewFlag() { mockSession.review[mockSession.current] = !mockSession.review[mockSession.current]; renderMockQuestion(); }
+function jumpMockQuestion(i) { mockSession.current = i; renderMockQuestion(); }
+function navQuestion(delta) {
+  const next = mockSession.current + delta;
+  if (next >= 0 && next < mockSession.questions.length) { mockSession.current = next; renderMockQuestion(); }
+}
+
+function submitMockTest() {
+  clearInterval(mockTimerInt);
+  const { questions, answers } = mockSession;
+  let correct = 0, wrong = 0, skipped = 0;
+  const subjStats = {};
+
+  questions.forEach((q, i) => {
+    const s = q.subject || 'General';
+    if (!subjStats[s]) subjStats[s] = { c: 0, w: 0, total: 0 };
+    subjStats[s].total++;
+    if (answers[i] === null) { skipped++; }
+    else if (answers[i] === q.ans) { correct++; subjStats[s].c++; }
+    else {
+      wrong++; subjStats[s].w++;
+      if (!state.mistakes.some(m => m.q === q.q)) {
+        state.mistakes.unshift({ ...q, errorType: 'Conceptual Gap', userNote: '', aiExplain: '' });
+      }
+    }
+  });
+
+  saveState();
+  const score = (correct * 2 - wrong * 0.66).toFixed(2);
+  const maxScore = (questions.length * 2).toFixed(0);
+  const accuracy = (correct + wrong) ? Math.round((correct / (correct + wrong)) * 100) : 0;
+
+  document.getElementById('mockActiveView').classList.add('hidden');
+  const resDiv = document.getElementById('mockResultView');
+  resDiv.classList.remove('hidden');
+
+  resDiv.innerHTML = `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-xl font-extrabold">Prelims Mock Scorecard</h3>
+          <p class="text-xs text-slate-500">Wrong answers were automatically added to your Mistake Notebook.</p>
+        </div>
+        <button onclick="resetMockUI()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">Take Another Test</button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="p-4 rounded-xl bg-brand-50 dark:bg-brand-950/40"><div class="text-2xl font-extrabold text-brand-600 dark:text-brand-400">${score} / ${maxScore}</div><div class="text-xs text-slate-500">UPSC Score</div></div>
+        <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40"><div class="text-2xl font-extrabold text-emerald-600">${correct}</div><div class="text-xs text-slate-500">Correct (+2)</div></div>
+        <div class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40"><div class="text-2xl font-extrabold text-rose-600">${wrong}</div><div class="text-xs text-slate-500">Wrong (-0.66)</div></div>
+        <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40"><div class="text-2xl font-extrabold text-amber-600">${accuracy}%</div><div class="text-xs text-slate-500">Accuracy</div></div>
+      </div>
+
+      <div class="space-y-3 pt-2">
+        <h4 class="font-bold text-sm">Detailed Solution Review</h4>
+        ${questions.map((q, i) => {
+          const ua = answers[i];
+          const badge = ua === null ? '<span class="text-slate-500 font-bold">Skipped</span>'
+            : ua === q.ans ? '<span class="text-emerald-600 font-bold">✓ Correct</span>'
+            : '<span class="text-rose-600 font-bold">✗ Wrong</span>';
+          return `
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 text-sm space-y-1.5">
+              <div class="flex justify-between text-xs"><span class="font-bold text-brand-600">${q.subject}</span>${badge}</div>
+              <p class="font-medium whitespace-pre-line">${escapeHtml(q.q)}</p>
+              <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">Correct Answer: ${escapeHtml(q.options[q.ans])}</p>
+              ${ua !== null && ua !== q.ans ? `<p class="text-xs text-rose-500">Your Answer: ${escapeHtml(q.options[ua])}</p>` : ''}
+              <p class="text-xs text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-lg">${escapeHtml(q.exp)}</p>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+function resetMockUI() {
+  document.getElementById('mockResultView').classList.add('hidden');
+  document.getElementById('mockSetupView').classList.remove('hidden');
+  updateMockBankCount();
+}
+
+function openAddQuestionModal() {
+  openModal(`
+    <h3 class="text-lg font-extrabold mb-3">Add UPSC Prelims MCQ</h3>
+    <div class="space-y-3 text-sm">
+      <select id="nqSubj" class="w-full p-2.5 rounded-xl border dark:border-slate-700 dark:bg-slate-800">
+        <option>Polity</option><option>Economy</option><option>History</option><option>Geography</option><option>Environment</option><option>Science & Tech</option>
+      </select>
+      <textarea id="nqText" rows="3" placeholder="Question stem..." class="w-full p-2.5 rounded-xl border dark:border-slate-700 dark:bg-slate-800"></textarea>
+      <input id="nqO0" placeholder="Option A" class="w-full p-2 rounded-xl border dark:border-slate-700 dark:bg-slate-800" />
+      <input id="nqO1" placeholder="Option B" class="w-full p-2 rounded-xl border dark:border-slate-700 dark:bg-slate-800" />
+      <input id="nqO2" placeholder="Option C" class="w-full p-2 rounded-xl border dark:border-slate-700 dark:bg-slate-800" />
+      <input id="nqO3" placeholder="Option D" class="w-full p-2 rounded-xl border dark:border-slate-700 dark:bg-slate-800" />
+      <select id="nqAns" class="w-full p-2.5 rounded-xl border dark:border-slate-700 dark:bg-slate-800">
+        <option value="0">Correct: Option A</option><option value="1">Correct: Option B</option><option value="2">Correct: Option C</option><option value="3">Correct: Option D</option>
+      </select>
+      <textarea id="nqExp" rows="2" placeholder="Explanation..." class="w-full p-2.5 rounded-xl border dark:border-slate-700 dark:bg-slate-800"></textarea>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border dark:border-slate-700 text-xs font-semibold">Cancel</button>
+        <button onclick="saveNewQuestion()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">Save MCQ</button>
+      </div>
+    </div>`);
+}
+
+function saveNewQuestion() {
+  const q = document.getElementById('nqText').value.trim();
+  const options = [0,1,2,3].map(i => document.getElementById('nqO'+i).value.trim());
+  if (!q || options.some(o => !o)) return showToast('Fill question and all 4 options.');
+  state.questions.unshift({
+    id: 'q_' + Date.now(), subject: document.getElementById('nqSubj').value,
+    q, options, ans: parseInt(document.getElementById('nqAns').value), exp: document.getElementById('nqExp').value.trim()
+  });
+  saveState(); updateMockBankCount(); closeModal(); showToast('MCQ added to bank!');
+}
+
+function openBulkImportModal() {
+  openModal(`
+    <h3 class="text-lg font-extrabold mb-2">Bulk JSON Import MCQs</h3>
+    <p class="text-xs text-slate-500 mb-3">Paste a JSON array of objects: <code>[{"subject":"Polity","q":"...","options":["A","B","C","D"],"ans":0,"exp":"..."}]</code></p>
+    <textarea id="bulkJsonInput" rows="7" class="w-full p-3 rounded-xl border dark:border-slate-700 dark:bg-slate-800 text-xs font-mono"></textarea>
+    <div class="flex justify-end gap-2 mt-3">
+      <button onclick="closeModal()" class="px-4 py-2 rounded-xl border dark:border-slate-700 text-xs font-semibold">Cancel</button>
+      <button onclick="processBulkImport()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">Import</button>
+    </div>`);
+}
+
+function processBulkImport() {
+  try {
+    const arr = JSON.parse(document.getElementById('bulkJsonInput').value);
+    if (!Array.isArray(arr)) throw new Error();
+    arr.forEach(item => {
+      if (item.q && Array.isArray(item.options)) {
+        state.questions.unshift({ id: 'b_' + Date.now() + Math.random(), subject: item.subject || 'Polity', q: item.q, options: item.options, ans: Number(item.ans)||0, exp: item.exp || '' });
+      }
+    });
+    saveState(); updateMockBankCount(); closeModal(); showToast(`Imported ${arr.length} MCQs!`);
+  } catch { showToast('Invalid JSON format.'); }
+}
+
+// ==================== MISTAKE NOTEBOOK ====================
+function renderMistakes() {
+  const list = document.getElementById('mistakesList');
+  if (!state.mistakes.length) {
+    list.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-10 border border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">No mistakes logged yet! Take a Prelims Mock Test and any wrong answers will appear here automatically.</div>`;
+    return;
+  }
+  list.innerHTML = state.mistakes.map((m, idx) => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300">${escapeHtml(m.subject)}</span>
+          <select onchange="updateMistakeType(${idx}, this.value)" class="text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1">
+            ${['Conceptual Gap','Elimination Error','Silly Mistake','Factual Recall'].map(t => `<option ${m.errorType===t?'selected':''}>${t}</option>`).join('')}
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="explainMistakeWithAi(${idx})" class="px-3 py-1 rounded-lg bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 text-xs font-semibold hover:opacity-90">✨ Ask Gemini Trap & Mnemonic</button>
+          <button onclick="removeMistake(${idx})" class="px-2.5 py-1 rounded-lg border border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">✓ Mastered</button>
+        </div>
+      </div>
+      <p class="text-sm font-medium whitespace-pre-line">${escapeHtml(m.q)}</p>
+      <p class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">Correct Answer: ${escapeHtml(m.options[m.ans])}</p>
+      <p class="text-xs text-slate-600 dark:text-slate-400">${escapeHtml(m.exp)}</p>
+      ${m.aiExplain ? `<div class="p-3 rounded-xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800/50 text-xs whitespace-pre-line">${escapeHtml(m.aiExplain)}</div>` : ''}
+      <input type="text" value="${escapeHtml(m.userNote || '')}" onchange="updateMistakeNote(${idx}, this.value)" placeholder="Add your personal revision trick or note..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+    </div>`).join('');
+}
+
+function updateMistakeType(i, val) { state.mistakes[i].errorType = val; saveState(); }
+function updateMistakeNote(i, val) { state.mistakes[i].userNote = val; saveState(); }
+function removeMistake(i) { state.mistakes.splice(i, 1); saveState(); renderMistakes(); showToast('Mistake marked as mastered!'); }
+
+async function explainMistakeWithAi(idx) {
+  const m = state.mistakes[idx];
+  showToast('Asking Gemini for trap analysis & mnemonic...');
+  try {
+    const prompt = `Explain why students get this UPSC Prelims question wrong, identify the exact UPSC trap, and give a 1-line memory trick/mnemonic.\nQuestion: ${m.q}\nCorrect Answer: ${m.options[m.ans]}\nKeep it crisp (max 120 words).`;
+    const reply = await callGeminiAPI(prompt, false);
+    state.mistakes[idx].aiExplain = reply;
+    saveState();
+    renderMistakes();
+  } catch (e) { showToast('AI Error: ' + e.message); }
+}
+
+// ==================== FLASHCARDS (SM-2) ====================
+let fcFlipped = false, currentFc = null;
+
+function renderFlashcardView() {
+  const filter = document.getElementById('fcSubjectFilter').value;
+  const now = Date.now();
+  const filtered = filter === 'ALL' ? state.flashcards : state.flashcards.filter(c => c.subject === filter);
+  const due = filtered.filter(c => (c.nextReview || 0) <= now);
+  document.getElementById('flashcardStatsText').textContent = `${due.length} due now • ${filtered.length} total cards`;
+
+  const stage = document.getElementById('flashcardStage');
+  if (!due.length) {
+    stage.innerHTML = `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-10 border border-slate-200 dark:border-slate-800 text-center space-y-3">
+        <div class="text-4xl">🎉</div>
+        <h3 class="font-extrabold text-lg">All caught up!</h3>
+        <p class="text-xs text-slate-500">No flashcards due right now for this filter.</p>
+        <button onclick="resetAllFlashcardsDue()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold">Review All Cards Anyway</button>
+      </div>`;
+    return;
+  }
+
+  currentFc = due[0];
+  fcFlipped = false;
+  stage.innerHTML = `
+    <div class="perspective-1000 cursor-pointer" onclick="flipCard()">
+      <div id="fcInner" class="relative w-full min-h-[260px] transition-transform duration-500 transform-style-3d">
+        <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 shadow-lg flex flex-col justify-between">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">${escapeHtml(currentFc.subject)}</span>
+            <span class="text-xs text-slate-400">Click card to flip</span>
+          </div>
+          <div class="text-lg sm:text-xl font-bold text-center my-auto whitespace-pre-line">${escapeHtml(currentFc.front)}</div>
+          <div class="text-center text-xs text-slate-400">Tap to reveal answer</div>
+        </div>
+        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-brand-50 to-indigo-50 dark:from-slate-800 dark:to-slate-900 rounded-2xl p-8 border border-brand-200 dark:border-brand-800 shadow-lg flex flex-col justify-between">
+          <div class="text-xs font-bold text-brand-600 dark:text-brand-400">ANSWER</div>
+          <div class="text-sm sm:text-base leading-relaxed my-auto whitespace-pre-line">${escapeHtml(currentFc.back)}</div>
+          <div class="text-center text-xs text-slate-400">Rate your recall below</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-4 gap-2.5 mt-5">
+      <button onclick="rateCard(0)" class="py-2.5 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">Again<br><span class="font-normal opacity-75">1 min</span></button>
+      <button onclick="rateCard(1)" class="py-2.5 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-bold text-xs">Hard<br><span class="font-normal opacity-75">1 day</span></button>
+      <button onclick="rateCard(3)" class="py-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-xs">Good<br><span class="font-normal opacity-75">3 days</span></button>
+      <button onclick="rateCard(7)" class="py-2.5 rounded-xl bg-brand-100 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 font-bold text-xs">Easy<br><span class="font-normal opacity-75">7 days</span></button>
+    </div>`;
+}
+
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  document.getElementById('fcInner').classList.toggle('rotate-y-180', fcFlipped);
+}
+
+function rateCard(days) {
+  if (!currentFc) return;
+  const ms = days === 0 ? 60 * 1000 : days * 24 * 60 * 60 * 1000;
+  currentFc.nextReview = Date.now() + ms;
+  saveState();
+  renderFlashcardView();
+}
+
+function resetAllFlashcardsDue() {
+  state.flashcards.forEach(c => c.nextReview = 0);
+  saveState();
+  renderFlashcardView();
+}
+
+function openAddFlashcardModal() {
+  openModal(`
+    <h3 class="text-lg font-extrabold mb-3">Create New Flashcard</h3>
+    <div class="space-y-3 text-sm">
+      <select id="nfcSubj" class="w-full p-2.5 rounded-xl border dark:border-slate-700 dark:bg-slate-800">
+        <option>Polity</option><option>Economy</option><option>History</option><option>Environment</option><option>Ethics</option>
+      </select>
+      <textarea id="nfcFront" rows="2" placeholder="Front (Question / Article / Term)..." class="w-full p-2.5 rounded-xl border dark:border-slate-700 dark:bg-slate-800"></textarea>
+      <textarea id="nfcBack" rows="4" placeholder="Back (Answer / Mnemonic)..." class="w-full p-2.5 rounded-xl border dark:border-slate-700 dark:bg-slate-800"></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border dark:border-slate-700 text-xs font-semibold">Cancel</button>
+        <button onclick="saveNewFlashcard()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">Add Card</button>
+      </div>
+    </div>`);
+}
+
+function saveNewFlashcard() {
+  const front = document.getElementById('nfcFront').value.trim();
+  const back = document.getElementById('nfcBack').value.trim();
+  if (!front || !back) return showToast('Enter both front and back text.');
+  state.flashcards.unshift({ id: 'fc_' + Date.now(), subject: document.getElementById('nfcSubj').value, front, back, nextReview: 0, interval: 1 });
+  saveState(); closeModal(); renderFlashcardView(); showToast('Flashcard added!');
+}
+
+// ==================== READ-ALOUD STUDY READER (TTS + PDF) ====================
+let readerSentences = [], readerIdx = 0, readerVoices = [];
+let readerPauseTimer = null;
+let readerAudioEl = null;
+let readerIsPlaying = false;
+let readerIsPaused = false;
+let readerRunId = 0;
+let readerAudioCache = {}; // index -> objectURL for prefetched Gemini AI audio
+
+const GEMINI_AI_VOICES = [
+  { id: 'ai:Kore',   name: '✨ Kore (Natural Female — Clear & Firm)' },
+  { id: 'ai:Aoede',  name: '✨ Aoede (Natural Female — Warm & Smooth)' },
+  { id: 'ai:Leda',   name: '✨ Leda (Natural Female — Crisp & Bright)' },
+  { id: 'ai:Zephyr', name: '✨ Zephyr (Natural Female — Soft & Calm)' },
+  { id: 'ai:Charon', name: '✨ Charon (Natural Male — Deep & Informative)' },
+  { id: 'ai:Orus',   name: '✨ Orus (Natural Male — Calm & Authoritative)' },
+  { id: 'ai:Puck',   name: '✨ Puck (Natural Male — Upbeat & Engaging)' },
+  { id: 'ai:Fenrir', name: '✨ Fenrir (Natural Male — Energetic)' }
+];
+
+function isNaturalBrowserVoice(v) {
+  const n = (v.name || '').toLowerCase();
+  return /natural|neural|online|google|enhanced|premium|siri|neerja|prabhat|aarohi|manohar|aria|guy|jenny|samantha|ava|allison/.test(n);
+}
+
+function voiceScore(v) {
+  let s = 0;
+  const n = (v.name || '').toLowerCase();
+  const l = (v.lang || '').toLowerCase();
+  if (/natural|neural/.test(n)) s += 100;
+  if (/online/.test(n)) s += 50;
+  if (/google/.test(n)) s += 45;
+  if (/enhanced|premium/.test(n)) s += 40;
+  if (l.startsWith('en-in') || l.startsWith('mr') || l.startsWith('hi')) s += 30;
+  else if (l.startsWith('en-')) s += 20;
+  return s;
+}
+
+function initVoices() {
+  readerVoices = speechSynthesis.getVoices() || [];
+  const sel = document.getElementById('voiceSelect');
+  if (!sel) return;
+  const prevVal = sel.value || state.preferredVoice || '';
+
+  const indexed = readerVoices.map((v, i) => ({ v, i, nat: isNaturalBrowserVoice(v), score: voiceScore(v) }));
+  const naturalBrowser = indexed.filter(x => x.nat).sort((a, b) => b.score - a.score);
+  const standardBrowser = indexed.filter(x => !x.nat).sort((a, b) => b.score - a.score);
+
+  let htmlOpts = '<optgroup label="✨ Gemini AI Natural Voices (Human-like • Free API Key)">';
+  htmlOpts += GEMINI_AI_VOICES.map(v => `<option value="${v.id}">${v.name}</option>`).join('');
+  htmlOpts += '</optgroup>';
+
+  if (naturalBrowser.length) {
+    htmlOpts += '<optgroup label="⭐ Natural Browser Voices (Free & Instant)">';
+    htmlOpts += naturalBrowser.map(x => `<option value="sys:${x.i}">⭐ ${escapeHtml(x.v.name.slice(0, 32))} (${x.v.lang})</option>`).join('');
+    htmlOpts += '</optgroup>';
+  }
+  if (standardBrowser.length) {
+    htmlOpts += '<optgroup label="🔊 Standard Device Voices">';
+    htmlOpts += standardBrowser.map(x => `<option value="sys:${x.i}">${escapeHtml(x.v.name.slice(0, 32))} (${x.v.lang})</option>`).join('');
+    htmlOpts += '</optgroup>';
+  }
+
+  sel.innerHTML = htmlOpts;
+
+  // Restore saved preference or auto-pick best available voice
+  if (prevVal && [...sel.options].some(o => o.value === prevVal)) {
+    sel.value = prevVal;
+  } else if (state.apiKey) {
+    sel.value = 'ai:Kore';
+  } else if (naturalBrowser.length) {
+    sel.value = 'sys:' + naturalBrowser[0].i;
+  } else if (standardBrowser.length) {
+    sel.value = 'sys:' + standardBrowser[0].i;
+  }
+}
+
+function onVoiceChanged() {
+  const sel = document.getElementById('voiceSelect');
+  if (!sel) return;
+  state.preferredVoice = sel.value;
+  clearReaderAudioCache();
+  saveState();
+}
+
+if ('speechSynthesis' in window) {
+  speechSynthesis.onvoiceschanged = initVoices;
+  setTimeout(initVoices, 300);
+}
+
+function clearReaderAudioCache() {
+  Object.values(readerAudioCache).forEach(url => { try { URL.revokeObjectURL(url); } catch {} });
+  readerAudioCache = {};
+}
+
+function base64ToUint8Array(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+function pcmToWavBlob(bytes, sampleRate = 24000) {
+  // If Gemini already returned a RIFF/WAV header, use it directly
+  if (bytes.length > 4 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46) {
+    return new Blob([bytes], { type: 'audio/wav' });
+  }
+  const buffer = new ArrayBuffer(44 + bytes.length);
+  const view = new DataView(buffer);
+  const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + bytes.length, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true); // PCM
+  view.setUint16(22, 1, true); // Mono
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  view.setUint32(40, bytes.length, true);
+  new Uint8Array(buffer, 44).set(bytes);
+  return new Blob([buffer], { type: 'audio/wav' });
+}
+
+async function fetchGeminiTtsUrl(text, voiceName) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+  const body = {
+    contents: [{ parts: [{ text }] }],
+    generationConfig: {
+      responseModalities: ['AUDIO'],
+      speechConfig: {
+        voiceConfig: {
+          prebuiltVoiceConfig: { voiceName }
+        }
+      }
+    }
+  };
+  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error?.message || `TTS HTTP ${res.status}`);
+  }
+  const data = await res.json();
+  const part = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data);
+  if (!part) throw new Error('No audio returned by Gemini TTS.');
+  const bytes = base64ToUint8Array(part.inlineData.data);
+  const blob = pcmToWavBlob(bytes, 24000);
+  return URL.createObjectURL(blob);
+}
+
+async function testSelectedVoice() {
+  const val = document.getElementById('voiceSelect').value;
+  const sample = "Welcome to ApexPrep UPSC. This natural voice reads smoothly and pauses cleanly only after a full stop.";
+  stopReader();
+  if (val.startsWith('ai:')) {
+    if (!state.apiKey) return showToast('Paste your free Gemini API key in the AI tab to use AI Natural Voices!');
+    showToast('Generating natural AI voice preview...');
+    try {
+      const audioUrl = await fetchGeminiTtsUrl(sample, val.slice(3));
+      readerAudioEl = new Audio(audioUrl);
+      readerAudioEl.playbackRate = parseFloat(document.getElementById('readerRate').value) || 1.25;
+      readerAudioEl.onended = () => URL.revokeObjectURL(audioUrl);
+      readerAudioEl.play();
+    } catch (e) { showToast('AI Voice Error: ' + e.message); }
+  } else {
+    const idx = parseInt(val.replace('sys:', ''));
+    const u = new SpeechSynthesisUtterance(sample);
+    u.rate = parseFloat(document.getElementById('readerRate').value) || 1.25;
+    if (readerVoices[idx]) u.voice = readerVoices[idx];
+    speechSynthesis.speak(u);
+  }
+}
+
+async function extractTextFromFile(file) {
+  if (file.name.toLowerCase().endsWith('.pdf')) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+    let text = '';
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const content = await (await pdf.getPage(p)).getTextContent();
+      text += content.items.map(it => it.str).join(' ') + '\n\n';
+    }
+    return text.trim();
+  }
+  return await file.text();
+}
+
+async function loadFileIntoTextarea(e, targetId) {
+  const file = e.target.files[0]; if (!file) return;
+  showToast('Extracting text from ' + file.name + '...');
+  try {
+    document.getElementById(targetId).value = await extractTextFromFile(file);
+    showToast('File loaded successfully!');
+  } catch (err) { showToast('Error reading file: ' + err.message); }
+}
+
+async function loadReaderFile(e) { await loadFileIntoTextarea(e, 'readerInput'); prepareReaderText(); }
+
+function splitIntoCleanSentences(rawText) {
+  let cleaned = rawText
+    .replace(/\r\n/g, '\n')
+    .replace(/-\s*\n\s*/g, '')
+    .replace(/\n{2,}/g, ' __PARA__ ')
+    .replace(/\s*\n\s*/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const abbrs = ['Mr', 'Mrs', 'Ms', 'Dr', 'Prof', 'Sr', 'Jr', 'St', 'Art', 'Sec', 'No', 'Rs', 'vs', 'etc', 'e\\.g', 'i\\.e', 'U\\.S', 'U\\.K'];
+  const abbrRegex = new RegExp('(^|\\s)(' + abbrs.join('|') + ')\\.', 'gi');
+  cleaned = cleaned.replace(abbrRegex, '$1$2__DOT__');
+  cleaned = cleaned.replace(/(\d)\.(\d)/g, '$1__DOT__$2');
+
+  const parts = cleaned
+    .split(/(?<=[.!?।])\s+|\s*__PARA__\s*/)
+    .map(s => s.replace(/__DOT__/g, '.').trim())
+    .filter(Boolean);
+
+  return parts.length ? parts : [rawText.trim()];
+}
+
+function prepareReaderText() {
+  stopReader();
+  clearReaderAudioCache();
+  const raw = document.getElementById('readerInput').value.trim();
+  if (!raw) return showToast('Paste text or load a PDF first.');
+  readerSentences = splitIntoCleanSentences(raw);
+  readerIdx = 0;
+  document.getElementById('readerOutput').innerHTML = readerSentences.map((s, i) =>
+    `<span id="sent-${i}" onclick="jumpReader(${i})" class="sentence-span">${escapeHtml(s)} </span>`
+  ).join('');
+}
+
+function highlightSentence(i) {
+  document.querySelectorAll('.sentence-span').forEach(el => el.classList.remove('sentence-active'));
+  const el = document.getElementById('sent-' + i);
+  if (el) { el.classList.add('sentence-active'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+}
+
+function speakWithBrowserVoice(i, runId, sysIdx) {
+  const u = new SpeechSynthesisUtterance(readerSentences[i]);
+  u.rate = parseFloat(document.getElementById('readerRate').value) || 1.25;
+  if (readerVoices[sysIdx]) u.voice = readerVoices[sysIdx];
+  else if (readerVoices.length) {
+    const best = readerVoices.find(isNaturalBrowserVoice) || readerVoices[0];
+    if (best) u.voice = best;
+  }
+  u.onend = () => {
+    if (runId === readerRunId && readerIdx === i && readerIsPlaying && !readerIsPaused) {
+      readerPauseTimer = setTimeout(() => speakSentence(i + 1, runId), 320);
+    }
+  };
+  speechSynthesis.speak(u);
+}
+
+async function speakSentence(i, runId = readerRunId) {
+  clearTimeout(readerPauseTimer);
+  if (runId !== readerRunId || !readerIsPlaying) return;
+  if (i >= readerSentences.length) { stopReader(); return; }
+  readerIdx = i;
+  highlightSentence(i);
+
+  const val = document.getElementById('voiceSelect').value || '';
+  if (val.startsWith('ai:')) {
+    if (!state.apiKey) {
+      showToast('No Gemini API key saved — switching to best Natural Browser Voice.');
+      speakWithBrowserVoice(i, runId, -1);
+      return;
+    }
+    const voiceName = val.slice(3);
+    try {
+      let audioUrl = readerAudioCache[i];
+      if (!audioUrl) {
+        audioUrl = await fetchGeminiTtsUrl(readerSentences[i], voiceName);
+        if (runId !== readerRunId) { URL.revokeObjectURL(audioUrl); return; }
+        readerAudioCache[i] = audioUrl;
+      }
+      // Pre-fetch next sentence in the background for zero gap
+      if (i + 1 < readerSentences.length && !readerAudioCache[i + 1]) {
+        fetchGeminiTtsUrl(readerSentences[i + 1], voiceName)
+          .then(u => { if (runId === readerRunId) readerAudioCache[i + 1] = u; else URL.revokeObjectURL(u); })
+          .catch(() => {});
+      }
+      if (readerAudioEl) { readerAudioEl.pause(); readerAudioEl = null; }
+      readerAudioEl = new Audio(audioUrl);
+      readerAudioEl.playbackRate = parseFloat(document.getElementById('readerRate').value) || 1.25;
+      readerAudioEl.onended = () => {
+        if (runId === readerRunId && readerIdx === i && readerIsPlaying && !readerIsPaused) {
+          readerPauseTimer = setTimeout(() => speakSentence(i + 1, runId), 320);
+        }
+      };
+      await readerAudioEl.play();
+    } catch (err) {
+      showToast('AI Voice limit/error — falling back to browser voice for this line.');
+      if (runId === readerRunId) speakWithBrowserVoice(i, runId, -1);
+    }
+  } else {
+    const sysIdx = parseInt(val.replace('sys:', ''));
+    speakWithBrowserVoice(i, runId, sysIdx);
+  }
+}
+
+function playReader() {
+  if (!readerSentences.length) prepareReaderText();
+  if (!readerSentences.length) return;
+  if (readerIsPaused) {
+    readerIsPaused = false;
+    if (readerAudioEl) { readerAudioEl.play(); return; }
+    if (speechSynthesis.paused) { speechSynthesis.resume(); return; }
+  }
+  readerRunId++;
+  readerIsPlaying = true;
+  readerIsPaused = false;
+  clearTimeout(readerPauseTimer);
+  if (readerAudioEl) { readerAudioEl.pause(); readerAudioEl = null; }
+  speechSynthesis.cancel();
+  speakSentence(readerIdx, readerRunId);
+}
+
+function pauseReader() {
+  clearTimeout(readerPauseTimer);
+  readerIsPaused = true;
+  if (readerAudioEl && !readerAudioEl.paused) readerAudioEl.pause();
+  if (speechSynthesis.speaking) speechSynthesis.pause();
+}
+
+function stopReader() {
+  readerRunId++;
+  readerIsPlaying = false;
+  readerIsPaused = false;
+  clearTimeout(readerPauseTimer);
+  if (readerAudioEl) { readerAudioEl.pause(); readerAudioEl = null; }
+  speechSynthesis.cancel();
+  document.querySelectorAll('.sentence-span').forEach(el => el.classList.remove('sentence-active'));
+}
+
+function jumpReader(i) {
+  readerRunId++;
+  readerIsPlaying = true;
+  readerIsPaused = false;
+  clearTimeout(readerPauseTimer);
+  if (readerAudioEl) { readerAudioEl.pause(); readerAudioEl = null; }
+  speechSynthesis.cancel();
+  speakSentence(i, readerRunId);
+}
+
+function sendReaderToAi() {
+  const txt = document.getElementById('readerInput').value.trim();
+  if (!txt) return showToast('Load or paste text in the reader first.');
+  document.getElementById('aiNotesInput').value = txt;
+  switchTab('ai');
+  switchAiMode('notes');
+  showToast('Text sent to Gemini AI Analyzer!');
+}
+
+// ==================== UPSC SYLLABUS TRACKER ====================
+let activeSyllabusPaper = 'ALL';
+
+function renderSyllabus() {
+  const papers = ['ALL', ...new Set(state.syllabus.map(s => s.paper))];
+  document.getElementById('syllabusFilterPills').innerHTML = papers.map(p => `
+    <button onclick="activeSyllabusPaper='${p}';renderSyllabus()" class="px-3 py-1.5 rounded-full text-xs font-semibold ${activeSyllabusPaper===p ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${p}</button>
+  `).join('');
+
+  const items = activeSyllabusPaper === 'ALL' ? state.syllabus : state.syllabus.filter(s => s.paper === activeSyllabusPaper);
+  document.getElementById('syllabusList').innerHTML = items.map(s => {
+    const confCls = s.conf === 'Strong' ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300'
+      : s.conf === 'Medium' ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300'
+      : 'bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300';
+    return `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex-1">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(s.paper)}</span>
+            <button onclick="cycleConfidence('${s.id}')" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${confCls}">${s.conf}</button>
+          </div>
+          <p class="font-semibold text-sm mt-1">${escapeHtml(s.topic)}</p>
+          <input type="text" value="${escapeHtml(s.note || '')}" onchange="updateSyllabusNote('${s.id}', this.value)" placeholder="Source book / micro-note..." class="mt-1.5 w-full sm:max-w-md px-2.5 py-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          ${['r1','r2','r3'].map(k => `
+            <label class="flex items-center gap-1.5 cursor-pointer select-none">
+              <input type="checkbox" ${s[k]?'checked':''} onchange="toggleSyllabusRev('${s.id}','${k}')" class="w-4 h-4 accent-brand-600 rounded" />
+              <span>${k.toUpperCase()}</span>
+            </label>`).join('')}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function toggleSyllabusRev(id, key) {
+  const item = state.syllabus.find(s => s.id === id);
+  if (item) { item[key] = !item[key]; saveState(); }
+}
+function cycleConfidence(id) {
+  const order = ['Weak', 'Medium', 'Strong'];
+  const item = state.syllabus.find(s => s.id === id);
+  if (item) { item.conf = order[(order.indexOf(item.conf) + 1) % 3]; saveState(); renderSyllabus(); }
+}
+function updateSyllabusNote(id, val) {
+  const item = state.syllabus.find(s => s.id === id);
+  if (item) { item.note = val; saveState(); }
+}
+function addCustomSyllabusTopic() {
+  const paper = prompt('Paper (e.g., Prelims GS-I, Mains GS-II, Optional):', 'Optional');
+  const topic = prompt('Topic name:');
+  if (paper && topic) {
+    state.syllabus.push({ id: 's_' + Date.now(), paper: paper.trim(), topic: topic.trim(), r1: false, r2: false, r3: false, conf: 'Weak', note: '' });
+    saveState(); renderSyllabus(); showToast('Topic added to syllabus!');
+  }
+}
+
+// ==================== MODAL & UTILS ====================
+function openModal(html) {
+  document.getElementById('modalBox').innerHTML = html;
+  document.getElementById('modalOverlay').classList.remove('hidden');
+  document.getElementById('modalOverlay').classList.add('flex');
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.add('hidden');
+  document.getElementById('modalOverlay').classList.remove('flex');
+}
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+// ==================== INIT ====================
+function initUI() {
+  applyTheme();
+  renderCountdown();
+  updatePomoDisplay();
+  initApiKeyUI();
+  updateBadgesAndKPIs();
+  updateMockBankCount();
+}
+
+loadState();
+initUI();
+</script>
+</body>
+</html>
